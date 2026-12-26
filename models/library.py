@@ -1,27 +1,32 @@
 # Task 3 - Library class
-from storage import save_library, load_library
 class Library:
-    def __init__(self,name):
+    def __init__(self, name):
         self.name = name
-        self.books=[]
-        self.users=[]
-    def add_book(self,book):
+        self.books = []
+        self.users = []
+
+    # Add a book to the library
+    def add_book(self, book):
         self.books.append(book)
-    def add_user(self,user):
+
+    # Add a user to the library
+    def add_user(self, user):
         self.users.append(user)
+
+    # Display all books
     def show_all_books(self):
         if not self.books:
             print("No books in the library.")
         else:
             for book in self.books:
                 book.show_info()
+
+    # Check username and password
     def login(self, name, password):
         for user in self.users:
             if user.name == name and user.password == password:
                 return user
-            return None
-    def load(self, file):
-        load_library(self, file)
+        return None
 
     # Save library data
     def save(self, file):
@@ -32,4 +37,3 @@ class Library:
     def load(self, file):
         from storage import load_library
         load_library(self, file)
-        
