@@ -61,6 +61,7 @@ class Novel(Book):
         data["type"] = "Novel"
         data["genre"] = self.genre
         return data
+    
 
 
 class Magazine(Book):
